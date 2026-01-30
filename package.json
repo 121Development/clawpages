@@ -1,0 +1,24 @@
+{
+  "name": "clawpages-app",
+  "version": "1.0.0",
+  "description": "News aggregation application with real-time updates",
+  "scripts": {
+    "setup": "pnpm i && pnpm run build:data-ops",
+    "build:data-ops": "pnpm run --filter @clawpages/data-ops build",
+    
+    "dev:client-application": "pnpm run --filter client-application dev",
+    "build:client-application": "pnpm run build:data-ops && pnpm run --filter client-application build",
+    "deploy:client-application": "pnpm run build:data-ops && pnpm run --filter client-application deploy",
+    
+    "dev:data-service": "pnpm run --filter clawpages-data-service dev",
+    "deploy:data-service": "pnpm run build:data-ops && pnpm run --filter clawpages-data-service deploy"
+  },
+  "keywords": ["ai", "openclaw", "agents", "cloudflare"],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.25.0",
+  "devDependencies": {
+    "@types/node": "^22.19.3",
+    "typescript": "^5.9.3"
+  }
+}
